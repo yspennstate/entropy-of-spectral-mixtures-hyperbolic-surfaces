@@ -125,55 +125,16 @@ def random_povm(rng: np.random.Generator, m: int, n_outcomes: int) -> list[np.nd
     return povm
 
 
-def symbolic_pressure(s: float, p_orb: float = 0.5) -> float:
-    """
-    Normalized topological pressure P(s * a) for a 2-symbol hyperbolic shift
-    of topological entropy log(2), rescaled by 1/log(2) so h_top = P(0) = 1.
-    Observable a(x) = 1 on cylinder [0] (modeling a neighborhood of periodic
-    orbit gamma = 0^inf, where delta_gamma(a) = 1) and a(x) = 0 on cylinder [1],
-    so L(a) = p_orb = 1/2 and P(s*a) = log(e^{s * log 2} + 1) / log 2
-    Wait: for exact scaling h_nu(g_1) = H_2(p)/log 2 in [0, 1], with a = 1_{[0]}:
-      P(s * a) = sup_{p in [0,1]} ( (-p log p - (1-p) log(1-p))/log 2 + s * p )
-               = log(1 + exp(s * log 2)) / log 2  (check: d/dp = (log((1-p)/p))/log 2 + s = 0
-                 => p/(1-p) = e^{s log 2} = 2^s => value = log(1 + 2^s)/log 2!).
-    Wait: check Legendre dual at measure mu_theta = theta * L + (1 - theta) * delta_0:
-      mu_theta(a) = theta * (1/2) + (1 - theta) * 1 = 1 - theta/2.
-      Wait: for Bernoulli(q), h = H_2(q)/log 2, NOT affine in q unless we separate
-      invariant measures on two components OR use a 2-state Markov / Anosov potential!
-    EVEN BETTER: use a 3-symbol subshift / exact two-basin hyperbolic potential
-    OR direct continuous potential a_eps localized on an eps-tube around gamma:
-      On a compact hyperbolic surface, take a_n smooth bump equal to 1 on a shrinking
-      neighborhood U_n of gamma and 0 outside V_n (with L(V_n) -> 0).
-      In the canonical 2-symbol shift of topological entropy 1 (scaled by 1/log 2),
-      take cylinder potential a_k(x) = 1 if x_0=...=x_{k-1}=0 else 0!
-      Its transfer matrix on words of length k-1 (or k-state Markov transition matrix)
-      gives the EXACT topological pressure P(s * a_k) = log(rho_PF(M_k(s))) / log 2!
-      As k increases, delta_gamma(a_k) = 1 while L(a_k) = 2^{-k} -> 0, so
-      inf_s (P(s*a_k) - mu_theta(s*a_k)) -> theta = h_{mu_theta}!
-    """
-    raise NotImplementedError
-
-
 def cylinder_pressure(s: float, k: int) -> float:
     """
-    Exact normalized pressure P(s * 1_{0^k}) for the full 2-shift rescaled so h_top = 1.
-    State j in {0, 1, ..., k-1} tracks the length of the current trailing run of 0s
-    (capped at k-1).
-    From state j < k-1:
-      emit '0' -> state j+1 (weight 1)
-      emit '1' -> state 0   (weight 1)
-    From state k-1:
-      emit '0' -> state k-1 (we just saw 0^k! weight exp(s * log 2) = 2^s)
-      emit '1' -> state 0   (weight 1)
-    Wait: check scaling! If metric entropy is h_nu = H_KS(nu)/log 2 in [0,1],
-    then for P(f) = sup_nu (h_nu + nu(f)), we have
-      log(2) * P(f) = sup_nu (H_KS(nu) + nu(f * log 2)) = log rho_PF(M(f * log 2)),
-    so P(s * 1_{0^k}) = log(rho_PF(M_k(s * log 2))) / log 2!
-    Check:
-      At s = 0: every row has two 1s -> rho_PF = 2 -> P(0) = 1.
-      As s -> +inf: self-loop on state k-1 dominates -> rho_PF ~ 2^s -> P(s) ~ s = 0 + s * delta_0(1_{0^k}).
-      At s -> -inf: forbidding 0^k gives k-step Fibonacci shift -> rho_PF -> 2 - O(2^{-k}),
-      so P(s) -> log(rho_fib(k))/log 2 = 1 - O(2^{-k}/log 2) -> 1 as k -> inf!
+    Exact normalized topological pressure P(s * 1_{0^k}) for the full two-shift,
+    rescaled by 1 / log(2) so that P(0) = h_top = 1.
+
+    The k-state transfer matrix tracks the current trailing run of zeros
+    (truncated at length k - 1). State j < k - 1 transitions to j + 1 on symbol 0
+    and to 0 on symbol 1 (weight 1 each). State k - 1 transitions to k - 1 on
+    symbol 0 with weight exp(s * log(2)) = 2^s and to 0 on symbol 1 with weight 1.
+    Its Perron-Frobenius eigenvalue rho_PF satisfies P(s * 1_{0^k}) = log(rho_PF) / log(2).
     """
     M = np.zeros((k, k), dtype=np.float64)
     for j in range(k - 1):
