@@ -1,0 +1,1229 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Entropy of spectral mixtures on hyperbolic surfaces}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Let \(M\) be a closed hyperbolic surface of constant curvature \(-1\).
+Let \(\rho_\lambda\) be a density matrix supported in a fixed
+frequency window about \(\lambda\). Suppose that its Schr\"odinger
+evolution, averaged over a time interval of length
+\(\log\lambda\) in semiclassical time, has a semiclassical
+limit \(\bar\mu\). We prove that the upper limit of the von
+Neumann entropy of \(\rho_\lambda\), divided by \(\log\lambda\),
+is at most the Kolmogorov--Sinai entropy of the time-one geodesic map
+with respect to \(\bar\mu\). The same conclusion holds for
+the averaged density matrix. The two entropies differ by at
+most \(\log(1+\log\lambda)+O(1)\), with an explicit absolute constant.
+The coefficient one in the entropy bound is sharp. As a consequence,
+orthogonal projections of rank \(r_\lambda\) inside the spectral window
+whose time-averaged microlocal lifts converge to \(\bar\mu\) satisfy
+\(r_\lambda \le \lambda^{h_{\bar\mu}(g_1)+o(1)}\). The proof combines
+a finite-dimensional Fourier-ensemble bound for time averaging with
+the semiclassical trace estimates of Anantharaman and Rivi\`ere and
+thermodynamic duality.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A density matrix supported in a spectral window can have
+von Neumann entropy as large as the logarithm of the dimension of the
+window. On a closed hyperbolic surface a window of fixed positive
+frequency width about \(\lambda\) has dimension of order
+\(\lambda\) by the narrow-window Weyl law~\cite{DG,AR}. We ask how much of this
+quantum entropy is possible when the time average of the state has a
+prescribed semiclassical limit.
+
+For individual Laplace eigenfunctions on negatively curved manifolds,
+quantum ergodicity~\cite{CdV,Z87} shows that a density-one sequence
+equidistributes toward Liouville measure, while the entropy theorems of
+Anantharaman, Nonnenmacher, and Rivi\`ere~\cite{AN,A08,R10} establish
+strictly positive lower bounds on the Kolmogorov--Sinai entropy of every
+semiclassical measure (and full support on hyperbolic surfaces was proved
+by Dyatlov and Jin~\cite{DJ}). In contrast, relaxing the exact eigenfunction
+condition to quasimodes of logarithmic spectral width
+\(\hbar/|\log\hbar|\) permits strong scarring on closed
+geodesics~\cite{B15,EN}, while quantitative entropy lower bounds for
+logarithmic modes were obtained by Eswarathasan~\cite{E}. For the
+time-dependent Schr\"odinger equation, Anantharaman and Rivi\`ere~\cite{AR}
+proved both large-deviation estimates for generalized orthonormal families
+in narrow windows and half-entropy lower bounds for individual wave
+packets, following earlier spectral-deviation bounds for the damped wave
+equation~\cite{A}.
+
+Here we consider arbitrary (not necessarily commuting) density matrices
+supported in a fixed frequency window \([\lambda-C,\lambda+C]\) and apply
+the exponential moment trace estimates of~\cite{AR} to the eigenvectors of
+the density matrix, weighted by its eigenvalues. The resulting inequality
+provides a complementary upper bound comparing two entropies: the quantum
+von Neumann entropy of the mixed state and the classical Kolmogorov--Sinai
+entropy of its logarithmic-time-averaged semiclassical limit.
+
+\begin{definition}\phantomsection\label{def:surface}
+Let \(M\) be a closed connected Riemannian surface of
+constant curvature \(-1\). \phantomsection\label{def:laplacian}Write \(\Delta_M\) for the
+nonnegative Laplacian and \(p=\sqrt{\Delta_M}\).
+\phantomsection\label{def:shell}Let \(X=S^*M\), let \(g_s\) be the unit-speed geodesic
+flow on \(X\) at time \phantomsection\label{def:flowtime}\(s\in\mathbb R\), and \phantomsection\label{def:liouville}let \(L\) be normalized Liouville
+measure on \(X\).
+\end{definition}
+
+\begin{definition}\phantomsection\label{def:window}
+Fix \(0\leq C<\infty\). \phantomsection\label{def:scales}For \(\lambda>1\) put
+\[
+ \hbar=\lambda^{-1},\qquad H=\log\lambda,
+ \qquad
+ \Pi_\lambda=\mathbf 1_{[\lambda-C,\lambda+C]}(p).
+\]
+\phantomsection\label{def:range}Write \(V_\lambda=\operatorname{Ran}\Pi_\lambda\).
+\phantomsection\label{def:state}A state in the window is a positive operator
+\(\rho_\lambda\) of trace one satisfying
+\[
+ \rho_\lambda=\Pi_\lambda\rho_\lambda\Pi_\lambda.
+\]
+\phantomsection\label{def:von-neumann}Its von Neumann entropy is
+\[
+ S(\rho_\lambda)
+ =-\operatorname{Tr}(\rho_\lambda\log\rho_\lambda).
+\]
+All logarithms are natural and \(0\log0=0\).
+\end{definition}
+
+\begin{definition}\phantomsection\label{def:average}
+The generator and its unitary group are
+\[
+ B_\lambda=\frac{p^2-\lambda^2}{2\lambda},
+ \qquad U_\lambda(s)=e^{-isB_\lambda}.
+\]
+\phantomsection\label{def:averaged-state}Define the averaged state by
+\begin{equation}\label{eq:average}
+ \bar\rho_\lambda
+ =\frac1H\int_{-H/2}^{H/2}
+ U_\lambda(s)\rho_\lambda U_\lambda(-s)\,ds.
+\end{equation}
+\phantomsection\label{def:rescaled}Equivalently, one can use \(W_\lambda(t)=U_\lambda(Ht)\)
+and integrate over \([-1/2,1/2]\).
+\end{definition}
+
+\begin{definition}\phantomsection\label{def:limit}
+Write \(Q_\hbar\) for the positive quantization of
+\cite[Appendix A]{AR}. \phantomsection\label{def:limiting-measure}A semiclassical limit
+\(\bar\mu\) of the averaged states along a given sequence
+means that
+\begin{equation}\label{eq:limit}
+ \operatorname{Tr}(\bar\rho_\lambda Q_\hbar(b))
+ \longrightarrow \int_{T^*M}b\,d\bar\mu
+\end{equation}
+\phantomsection\label{def:test-symbol}for every \(b\in C^\infty_c(T^*M)\) along that sequence.
+\phantomsection\label{def:metric-entropy}For a flow-invariant probability \(\nu\) on \(X\), write
+\(h_\nu(g_1)\) for the Kolmogorov--Sinai entropy of the
+time-one map~\cite{W82}.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Suppose that \(\lambda\to\infty\) along a sequence of
+nonempty windows and that the states in
+\eqref{eq:average} have a semiclassical limit \(\bar\mu\)
+along this sequence. Then \(\bar\mu\) is a
+\(g_s\)-invariant probability measure on \(X\), and
+\begin{equation}\label{eq:main}
+ \begin{aligned}
+ \limsup_{\lambda\to\infty}
+ \frac{S(\rho_\lambda)}{\log\lambda}
+ &=
+ \limsup_{\lambda\to\infty}
+ \frac{S(\bar\rho_\lambda)}{\log\lambda}\\
+ &\leq h_{\bar\mu}(g_1).
+ \end{aligned}
+\end{equation}
+In fact,
+\begin{equation}\label{eq:gain}
+ \begin{aligned}
+ 0&\leq S(\bar\rho_\lambda)-S(\rho_\lambda)\\
+  &\leq \log(1+H)+O_C(1).
+ \end{aligned}
+\end{equation}
+The coefficient one in \eqref{eq:main} is sharp.
+\end{theorem}
+
+There is no commutation hypothesis on \(\rho_\lambda\)
+and \(p\). In particular, a unitary change of the initial
+state within \(V_\lambda\) preserves its entropy, although
+it can change the limit in \eqref{eq:limit}. Because
+\(\rho_\lambda\) need not commute with \(\Delta_M\), the
+unaveraged state \(\rho_\lambda\) need not have a
+flow-invariant semiclassical limit; averaging over
+\([-H/2,H/2]\) enforces geodesic invariance while
+increasing the von Neumann entropy by at most
+\(O(\log\log\lambda)\).
+
+For a normalized projection the initial entropy is the
+logarithm of its rank. For a pure state it is zero, so
+\eqref{eq:main} alone gives no positive lower bound for
+the entropy of an eigenfunction limit.
+
+We first prove \eqref{eq:gain} in Section~\ref{sec:gain}
+by a finite-dimensional Fourier-ensemble argument. We then
+collect the required semiclassical trace estimates from
+\cite{AR} in Section~\ref{sec:trace}, establish
+\eqref{eq:main} by Gibbs and thermodynamic duality in
+Section~\ref{sec:proof}, examine sharpness and projection
+ranks in Section~\ref{sec:examples}, and present
+deterministic numerical checks and illustrations of the
+finite-dimensional and dual-pressure mechanisms in
+Section~\ref{sec:numerics}.
+
+\section{Entropy under time averaging}\label{sec:gain}
+
+We use two elementary facts about finite-dimensional
+density matrices. We include the countable ensemble
+version of the first one because a Fourier series will
+occur in the proof.
+
+\begin{definition}\phantomsection\label{def:shannon}
+For a finite or countable probability vector
+\(q=(q_j)\), put
+\[
+ \mathsf H(q)=-\sum_j q_j\log q_j.
+\]
+\phantomsection\label{def:outer-product}For a vector \(u\) let
+\(|u\rangle\langle u|\) denote the operator
+\(v\mapsto\langle u,v\rangle u\), with the inner
+product linear in the second variable.
+\end{definition}
+
+\begin{lemma}\label{lem:ensemble}
+\phantomsection\label{def:ensemble}Let \(\sigma=\sum_j|u_j\rangle\langle u_j|\)
+on a finite-dimensional Hilbert space, where
+\(\sum_j\|u_j\|^2=1\). Then
+\[
+ S(\sigma)\leq\mathsf H((\|u_j\|^2)_j).
+\]
+If \(\sigma\) is an average of unitary conjugates of a
+density matrix \(\rho\), then \(S(\sigma)\geq S(\rho)\).
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:ensemble-map}Define \(A:\ell^2\to V\) by \(Ae_j=u_j\), where \(V\)
+is the given space. The positive operators \(AA^*\)
+and \(A^*A\) have the same nonzero eigenvalues.
+\phantomsection\label{def:ensemble-spectrum}Write \(s_i\) for these eigenvalues and \(w_i\) for
+the corresponding orthonormal eigenvectors of \(A^*A\).
+Then
+\[
+ \|u_j\|^2=\sum_i s_i|\langle w_i,e_j\rangle|^2.
+\]
+The coefficients on the right sum to at most one.
+Complete them to a probability vector by assigning the
+remaining weight to zero. Concavity of
+\phantomsection\label{def:entropy-function}\(f(x)=-x\log x\) on \([0,1]\) gives
+\[
+ f(\|u_j\|^2)
+ \geq\sum_i|\langle w_i,e_j\rangle|^2 f(s_i).
+\]
+Sum over \(j\). All summands are nonnegative and the
+vectors \(w_i\) have norm one.
+
+For the second assertion choose an eigenbasis of
+\(\sigma\). The diagonal of any unitary conjugate
+of \(\rho\) in this basis is a doubly stochastic
+transform of the eigenvalue vector of \(\rho\).
+Its Shannon entropy is at least \(S(\rho)\) by
+concavity. The diagonal of \(\sigma\) is the average
+of these diagonals. A second application of concavity
+proves the assertion.
+\end{proof}
+
+\begin{definition}\phantomsection\label{def:channel}
+For a self-adjoint operator \(B\) on a finite-dimensional
+Hilbert space and \(R>0\), write
+\[
+ \mathcal A_R^B(\rho)=
+ \int_{-1/2}^{1/2} e^{-itRB}\rho e^{itRB}\,dt.
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:gain}
+There is an absolute constant \phantomsection\label{def:absolute}\(K_0\) such that for every
+\(B,R,\rho\) as above,
+\[
+ \begin{aligned}
+ 0&\leq S(\mathcal A_R^B(\rho))-S(\rho)\\
+  &\leq \log(1+R\|B\|)+K_0.
+ \end{aligned}
+\]
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{def:fourier-data}Let \(v\) be a unit vector. For \(k\in\mathbb Z\) put
+\[
+ v_k=\int_{-1/2}^{1/2}
+ e^{-2\pi ikt}e^{-itRB}v\,dt,\qquad q_k=\|v_k\|^2.
+\]
+Parseval's identity applied to scalar matrix elements
+gives
+\[
+ \mathcal A_R^B(|v\rangle\langle v|)
+ =\sum_{k\in\mathbb Z}|v_k\rangle\langle v_k|,
+ \qquad \sum_k q_k=1.
+\]
+\phantomsection\label{def:fourier-cutoff}Put \(K=\lceil1+R\|B\|\rceil\). For \(|k|>K\), the
+spectral theorem and integration of the exponential
+give
+\[
+ \|v_k\|\leq
+ \frac{2}{2\pi|k|-R\|B\|}
+ \leq\frac1{|k|}.
+\]
+Since \(x\mapsto-x\log x\) increases on
+\([0,e^{-1}]\) and \(q_k\leq k^{-2}\leq\frac14<e^{-1}\) for \(|k|>K\geq1\),
+the entropy outside \([-K,K]\) is bounded by
+\[
+ 4\sum_{k=2}^\infty\frac{\log k}{k^2}<\infty.
+\]
+If \phantomsection\label{def:bfourier}\(b=\sum_{|k|\leq K}q_k\), concavity bounds the
+remaining entropy by
+\[
+ b\log(2K+1)-b\log b
+ \leq \log(2K+1)+e^{-1}.
+\]
+Since \(K<2+R\|B\|\leq 2(1+R\|B\|)\) implies
+\(2K+1<5(1+R\|B\|)\), we obtain uniformly in the unit vector \(v\),
+\begin{equation}\label{eq:fourier}
+ \mathsf H(q)\leq\log(1+R\|B\|)+K_0,
+\end{equation}
+where one may take the explicit constant
+\[
+ K_0=\log 5+e^{-1}+4\sum_{k=2}^\infty\frac{\log k}{k^2} < 5.73.
+\]
+
+\phantomsection\label{def:state-spectrum}Write
+\(\rho=\sum_j r_j|v_j\rangle\langle v_j|\)
+in an orthonormal eigenbasis. Apply the preceding
+construction to each \(v_j\), obtaining coefficients
+\phantomsection\label{def:ensembles}\(v_{j,k}\) and probabilities \(q_{j,k}\).
+The averaged state has an ensemble consisting of the
+vectors \(\sqrt{r_j}\,v_{j,k}\). Lemma~\ref{lem:ensemble}
+and \eqref{eq:fourier} yield
+\[
+ \begin{aligned}
+ S(\mathcal A_R^B(\rho))
+ &\leq\mathsf H((r_jq_{j,k})_{j,k})\\
+ &=S(\rho)+\sum_jr_j\mathsf H((q_{j,k})_k)\\
+ &\leq S(\rho)+\log(1+R\|B\|)+K_0 .
+ \end{aligned}
+\]
+The lower bound follows from the second assertion of
+Lemma~\ref{lem:ensemble}.
+\end{proof}
+
+In an orthonormal eigenbasis of \(B\) with eigenvalues
+\phantomsection\label{def:beig}\(\mu_a\), integrating the oscillatory phase factor
+directly shows that \(\mathcal A_R^B(\rho)\) acts as a Schur
+multiplier with matrix entries
+\[
+ (\mathcal A_R^B(\rho))_{ab}=\operatorname{sinc}\!\left(\frac{R(\mu_a-\mu_b)}{2}\right)\rho_{ab},
+\]
+where \phantomsection\label{def:sinc}\(\operatorname{sinc}(u)=(\sin u)/u\) for \(u\neq 0\) and
+\(\operatorname{sinc}(0)=1\).
+
+On \(V_\lambda\) one has
+\begin{equation}\label{eq:generator}
+ \|B_\lambda|_{V_\lambda}\|
+ \leq C+\frac{C^2}{2\lambda}.
+\end{equation}
+Taking \(B=B_\lambda|_{V_\lambda}\) and \(R=H\) in
+Proposition~\ref{prop:gain} proves \eqref{eq:gain}.
+In particular the two upper limits in
+\eqref{eq:main} agree.
+
+\section{Semiclassical estimates}\label{sec:trace}
+
+We give the estimates from \cite{AR} in the normalization
+needed here. The spectral parameter of that paper is
+the energy \(\hbar^2p^2\), with the change of sign
+corresponding to our nonnegative Laplacian convention.
+
+\begin{definition}\phantomsection\label{def:flow}
+Put
+\[
+ P_\hbar=\frac{\hbar^2p^2-1}{2},
+ \qquad p_0(x,\xi)=\frac{|\xi|_x^2-1}{2}.
+\]
+\phantomsection\label{def:hamiltonian-flow}Write \(\Phi_s\) for the Hamiltonian flow of \(p_0\).
+Then \(U_\lambda(s)=e^{-isP_\hbar/\hbar}\), and
+\(\Phi_s|_X=g_s\).
+\end{definition}
+
+\begin{lemma}\label{lem:invariant}
+Every limit in \eqref{eq:limit} is a \(g_s\)-invariant
+probability measure on \(X\).
+\end{lemma}
+
+\begin{proof}
+The spectral theorem gives
+\[
+ \|P_\hbar\Pi_\lambda\|
+ \leq C\hbar+\tfrac12 C^2\hbar^2.
+\]
+The same localization holds for the averaged state.
+If \phantomsection\label{def:fcutoff}\(f\in C^\infty_c(\mathbb R)\) equals one near \(1\),
+then \(f(\hbar^2p^2)\) is the identity on \(V_\lambda\)
+for all sufficiently large \(\lambda\).
+
+By semiclassical functional calculus
+\cite[Theorem 14.9]{Z} its principal symbol is
+\(f(|\xi|_x^2)\). The positive quantization agrees
+with the usual quantization up to \(o(1)\) in operator
+norm for fixed smooth compactly supported symbols
+\cite[Appendix A]{AR}. Hence
+\[
+ \int f(|\xi|_x^2)\,d\bar\mu=1.
+\]
+Positivity and cutoffs supported in arbitrarily small
+neighborhoods of \(1\) give mass one on \(X\).
+For a compact set away from \(X\) a nonnegative energy
+cutoff supported away from \(1\) and equal to one on
+the energies of the set has zero limiting integral.
+Thus there is no mass off \(X\).
+
+For fixed \(s\), comparison of the two averaging
+intervals gives, in trace norm,
+\[
+ \|U_\lambda(s)\bar\rho_\lambda U_\lambda(-s)
+       -\bar\rho_\lambda\|_1
+ \leq\frac{2|s|}{H}.
+\]
+Indeed, the integrands have trace norm one and the
+symmetric difference has length at most \(2|s|\).
+Fixed-time Egorov's theorem yields
+\(\bar\mu(b\circ g_s)=\bar\mu(b)\) for every smooth
+\(b\) on \(X\), using a compactly supported extension.
+\end{proof}
+
+\begin{definition}\phantomsection\label{def:pressure}
+Let \(\mathcal M_g\) be the set of flow-invariant
+probabilities on \(X\). \phantomsection\label{def:pressure-functional}For a real continuous function
+\(a\) on \(X\) write
+\[
+ \mathcal P(a)=
+ \sup_{\nu\in\mathcal M_g}
+ \left(h_\nu(g_1)+\int_X a\,d\nu\right).
+\]
+This is the pressure per unit time~\cite{W82}.
+\end{definition}
+
+In curvature \(-1\) on a surface the unstable direction
+is one-dimensional and expands by \(e^s\) in an adapted
+metric. The unstable geometric potential is \(-1\).
+The entropy and pressure formulas in
+\cite[Sections 3b--3d]{AR} (building on Ruelle's inequality~\cite{Ru78}
+and the Pesin--Ledrappier--Young characterization~\cite{Pe77,LY85}) give
+\begin{equation}\label{eq:pressurezero}
+ \mathcal P(0)=h_L(g_1)=1.
+\end{equation}
+They also give \(h_\nu(g_1)\leq1\), with equality
+only for \(L\).
+
+\begin{definition}\phantomsection\label{def:time}
+Fix \(0<l<1\) and put \(T=lH\). \phantomsection\label{def:extension}For a real smooth
+function \(a\) on \(X\), choose a real extension
+\(\tilde a\in C^\infty_c(T^*M)\) such that
+\[
+ \|\tilde a\|_\infty=\|a\|_\infty,
+ \qquad l\sup_{\operatorname{supp}\tilde a}|\xi|_x<1.
+\]
+For \(a=0\) take the zero extension. Such extensions
+are obtained by a radial cutoff in a sufficiently
+small annulus about \(X\). \phantomsection\label{def:classical-average}Write
+\[
+ a_T=\frac1T\int_{-T/2}^{T/2}
+          \tilde a\circ\Phi_s\,ds,
+ \qquad F_T=\exp(Ta_T).
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:trace}
+Suppose \(\int_X a\,dL=0\). For fixed \(a,l,C\),
+\begin{equation}\label{eq:egorov}
+ \begin{aligned}
+ &\left\|Q_\hbar(a_T)
+ -\frac1T\int_{-T/2}^{T/2}
+ U_\lambda(-s)Q_\hbar(\tilde a)
+ U_\lambda(s)\,ds\right\|\\
+ &\hspace{35mm}=o(1),
+ \end{aligned}
+\end{equation}
+and
+\begin{equation}\label{eq:trace}
+ \begin{aligned}
+ \log\operatorname{Tr}(\Pi_\lambda Q_\hbar(F_T))
+ \leq H+T(\mathcal P(a)-1)+o(H).
+ \end{aligned}
+\end{equation}
+The trace estimate is understood on nonempty windows.
+\end{lemma}
+
+\begin{proof}
+The maximal asymptotic expansion rate on the unit
+shell is one. On the annulus it is bounded by the
+largest radial speed, with an arbitrarily small
+increase in the bound if necessary. We may choose
+a number \phantomsection\label{def:nuexp}\(\nu\) satisfying
+\[
+ \frac l2\sup_{\operatorname{supp}\tilde a}
+       |\xi|_x<\nu<\frac12.
+\]
+In applying the estimates we can enlarge the annulus
+slightly while preserving this inequality.
+Because the Hamiltonian flow \(\Phi_s\) preserves
+\(|\xi|_x\), the averaged symbol \(a_T\) stays supported
+in the same compact energy annulus as \(\tilde a\), so
+\(F_T - 1 \in C^\infty_c(T^*M)\) is constant (equal to
+one) outside a compact set and belongs to the positive
+quantization symbol class of \cite[Section~5b and Appendix~A]{AR}.
+
+Take \(c=l/2\) in the long-time Egorov estimate
+\cite[Section 5a, (13)]{AR}. The scalar term in
+\(P_\hbar\) cancels in conjugation. The estimate applies
+uniformly for \(|s|\leq T/2\) and gives
+\eqref{eq:egorov} upon integration.
+
+For the trace bound choose a fixed \phantomsection\label{def:alpha}\(\alpha>2C\).
+For sufficiently small \(\hbar\) the selected
+frequencies satisfy
+\[
+ |\hbar^2p^2-1|\leq
+ 2C\hbar+C^2\hbar^2<\alpha\hbar .
+\]
+Choose \(0\leq f\leq1\) smooth, compactly supported
+and equal to one near \(1\). \phantomsection\label{def:schwartz-cutoff}Let \(\chi\) be a
+nonnegative Schwartz function at least one on
+\([-\alpha,\alpha]\), with Fourier transform supported
+in a sufficiently small neighborhood of zero as in
+\cite[Section 5c]{AR}. One can obtain such a function
+by squaring a rescaled real Schwartz function with
+compactly supported Fourier transform and nonzero
+value at zero, and multiplying by a constant.
+
+The spectral theorem \phantomsection\label{def:dominating}gives
+\[
+ \begin{aligned}
+ 0\leq\Pi_\lambda&\leq D_\hbar,\\
+ D_\hbar&=f(\hbar^2p^2)
+ \chi\left(\frac{\hbar^2p^2-1}{\hbar}\right).
+ \end{aligned}
+\]
+Since \(Q_\hbar(F_T)\) is positive,
+\[
+ \operatorname{Tr}(\Pi_\lambda Q_\hbar(F_T))
+ \leq\operatorname{Tr}(D_\hbar Q_\hbar(F_T)).
+\]
+
+Apply \cite[Lemma 5.3]{AR} with exponential parameter
+one and averaging half-length \(T/2\). We record how
+its remainder is used. In dimension two the trace
+expansion has the form
+\[
+ \begin{aligned}
+ \operatorname{Tr}(D_\hbar Q_\hbar(F_T))
+ =\frac1{2\pi\hbar}\bigg(
+ &\sum_{j=0}^{N-1}\hbar^j
+       \int_X D_{2j}F_T\,dL\\
+ &+O(\hbar^{N(1-2\nu)-\beta\nu-k_0})
+ \bigg),
+ \end{aligned}
+\]
+where \phantomsection\label{def:operators}\(D_{2j}\) are fixed differential operators of
+order at most \(2j\), the shell normalization is
+absorbed in their coefficients, and \phantomsection\label{def:exponents}\(\beta,k_0\)
+are finite constants independent of \(N\).
+Here \(k_0\) bounds the polynomial growth of \(F_T\)
+in \(\hbar^{-1}\).
+
+The derivative estimates following that lemma give,
+for each fixed \(j\),
+\[
+ |D_{2j}F_T|\leq C_j\hbar^{-2j\nu}F_T
+ \quad\hbox{on }X.
+\]
+Indeed, derivatives of the exponent are obtained by
+integrating derivatives of the transported observable.
+The strict choice of \(\nu\) absorbs powers of
+\(|\log\hbar|\). Differentiation of the exponential
+then gives the stated relative bound.
+
+The integral of \(F_T\) on the shell is at least one,
+by invariance of \(L\), the centering of \(a\) and
+Jensen's inequality. Take \(N\) so large that
+\[
+ N(1-2\nu)-\beta\nu-k_0>0.
+\]
+The expansion therefore gives, with a fixed constant
+\phantomsection\label{def:traceconstant}\(K_1\),
+\begin{equation}\label{eq:shelltrace}
+ \operatorname{Tr}(\Pi_\lambda Q_\hbar(F_T))
+ \leq K_1\hbar^{-1}\int_X F_T\,dL.
+\end{equation}
+
+Finally the classical exponential moment formula
+of Kifer~\cite{K92} in the form \cite[Section 3d, (12)]{AR},
+with unstable geometric potential \(-1\), gives
+\[
+ \log\int_X F_T\,dL
+ =T(\mathcal P(a)-1)+o(T).
+\]
+The symmetric interval can be translated to
+\([0,T]\) by invariance of \(L\).
+Taking logarithms in \eqref{eq:shelltrace} proves
+\eqref{eq:trace}.
+\end{proof}
+
+\begin{remark}
+The exponential in \eqref{eq:shelltrace} is taken
+before quantization. Exponentiating an operator-norm
+approximation to an ordinary observable would require
+additional control. The relative derivative estimates
+in the trace expansion supply the required bound
+directly for \(F_T\).
+\end{remark}
+
+\section{Proof of the entropy bound}\label{sec:proof}
+
+We first state the finite-dimensional inequality used
+to combine the trace estimate with the initial state.
+
+\begin{lemma}\label{lem:gibbs}
+\phantomsection\label{def:positive-map}Let \(V\) be a finite-dimensional Hilbert space and let
+\(Q\) be a positive unital linear map from real
+continuous functions on a compact space to self-adjoint
+operators on \(V\). For every density matrix \(\rho\)
+on \(V\), every real continuous \phantomsection\label{def:bgibbs}\(b\) and every \(T>0\),
+\[
+ S(\rho)+T\operatorname{Tr}(\rho Q(b))
+ \leq\log\operatorname{Tr}Q(e^{Tb}).
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:gibbs-spectrum}Let \(v_j\) be an orthonormal eigenbasis of \(\rho\),
+with eigenvalues \(r_j\). Put
+\[
+ b_j=\langle v_j,Q(b)v_j\rangle,\qquad
+ \phantomsection\label{def:Zpart}Z=\sum_j e^{Tb_j}.
+\]
+The numbers \phantomsection\label{def:qjgibbs}\(q_j=e^{Tb_j}/Z\) form a strictly
+positive probability vector. The inequality
+\(\log x\leq x-1\), applied where \(r_j>0\), gives
+\[
+ \sum_{r_j>0}r_j\log(q_j/r_j)
+ \leq\sum_{r_j>0}(q_j-r_j)\leq0.
+\]
+Consequently
+\[
+ S(\rho)+T\sum_j r_jb_j\leq\log Z.
+\]
+For each \(j\) the functional
+\(f\mapsto\langle v_j,Q(f)v_j\rangle\) is positive
+and takes the value one on the constant function
+one. Applying Jensen's inequality to the convex
+exponential function \(x\mapsto e^{Tx}\) on \(\mathbb R\)
+with respect to the induced probability measure gives
+\[
+ e^{Tb_j}\leq\langle v_j,Q(e^{Tb})v_j\rangle .
+\]
+Summing over \(j\) and noting that
+\(\sum_jr_jb_j=\operatorname{Tr}(\rho Q(b))\)
+completes the proof.
+\end{proof}
+
+The proof also applies to a positive unital map on
+an algebra containing the functions in the proof.
+For the Jensen step it suffices to apply positivity
+to the tangent-line inequality for the exponential.
+In particular, since the anti-Wick quantization of
+\cite[Appendix A]{AR} is positive and unital
+(\(Q_\hbar(1)=I\)), its compression
+\(b\mapsto \Pi_\lambda Q_\hbar(b)\Pi_\lambda|_{V_\lambda}\)
+is positive and unital on \(V_\lambda\) and applies to the
+symbols above.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:invariant} proves the assertion about
+the limiting measure. The entropy comparison follows
+from Proposition~\ref{prop:gain} and
+\eqref{eq:generator}.
+
+Fix a smooth real \(a\) on \(X\) with \(L(a)=0\),
+and fix \(0<l<1\). With \(a_T\) as in
+Definition~\ref{def:time} (see also
+\hyperref[def:time]{the choice of the time interval}),
+apply Lemma~\ref{lem:gibbs} to the positive unital
+compression
+\[
+ b\longmapsto
+ \Pi_\lambda Q_\hbar(b)\Pi_\lambda|_{V_\lambda}.
+\]
+Lemma~\ref{lem:trace} gives
+\begin{equation}\label{eq:quantum}
+ \begin{aligned}
+ S(\rho_\lambda)
+ &+T\operatorname{Tr}(\rho_\lambda Q_\hbar(a_T))\\
+ &\leq H+T(\mathcal P(a)-1)+o(H).
+ \end{aligned}
+\end{equation}
+
+To compare the central and full time intervals, \phantomsection\label{def:centraltrace}put
+\[
+ m_\lambda(s)=
+ \operatorname{Tr}\bigl(
+ \rho_\lambda U_\lambda(-s)
+ Q_\hbar(\tilde a)U_\lambda(s)\bigr).
+\]
+Positivity and unitality imply
+\(|m_\lambda(s)|\leq\|a\|_\infty\).
+By \eqref{eq:egorov},
+\[
+ \begin{aligned}
+ l\operatorname{Tr}(\rho_\lambda Q_\hbar(a_T))
+ =\frac1H\int_{-T/2}^{T/2}m_\lambda(s)\,ds+o(1).
+ \end{aligned}
+\]
+On the other hand, by \eqref{eq:average},
+\[
+ \operatorname{Tr}(\bar\rho_\lambda
+ Q_\hbar(\tilde a))
+ =\frac1H\int_{-H/2}^{H/2}m_\lambda(s)\,ds.
+\]
+The two right sides differ in absolute value by at
+most \((1-l)\|a\|_\infty+o(1)\). Divide
+\eqref{eq:quantum} by \(H\) and use \eqref{eq:limit}.
+We obtain
+\[
+ \begin{aligned}
+ \limsup_{\lambda\to\infty}\frac{S(\rho_\lambda)}H
+ &\leq1+l(\mathcal P(a)-1)-\bar\mu(a)\\
+ &\quad +(1-l)\|a\|_\infty .
+ \end{aligned}
+\]
+Let \(l\uparrow1\). It follows that
+\begin{equation}\label{eq:dualbound}
+ \limsup_{\lambda\to\infty}\frac{S(\rho_\lambda)}H
+ \leq\mathcal P(a)-\bar\mu(a).
+\end{equation}
+Adding a constant to \(a\) adds the same constant to
+its pressure and its integral. Thus \eqref{eq:dualbound}
+holds for every real smooth \(a\).
+
+For completeness we give the duality argument.
+The entropy map on \(\mathcal M_g\) is affine and
+upper semicontinuous in this setting. See
+\cite[Section 4 and (22)]{GS} for the upper
+semicontinuity and the dual variational formulation.
+The \phantomsection\label{def:hypograph}set
+\[
+ \mathcal D=
+ \{(\nu,u):\nu\in\mathcal M_g,\ u\leq h_\nu(g_1)\}
+\]
+is closed and convex in the product of the space of
+signed measures with its weak star topology and
+\(\mathbb R\).
+
+Fix \phantomsection\label{def:bsep}\(b>h_{\bar\mu}(g_1)\). Separate
+\((\bar\mu,b)\) strictly from \(\mathcal D\).
+There are a continuous real function \(a\) on \(X\)
+and a real number \phantomsection\label{def:dsep}\(d\) such that
+\[
+ \bar\mu(a)+db>
+ \sup_{(\nu,u)\in\mathcal D}(\nu(a)+du).
+\]
+One has \(d\geq0\) because \(\mathcal D\) extends
+downwards, and \(d=0\) is impossible since
+\(\bar\mu\in\mathcal M_g\). Dividing by \(d\)
+therefore gives
+\[
+ \mathcal P(a/d)-\bar\mu(a/d)<b.
+\]
+The reverse bound
+\(\mathcal P(f)-\bar\mu(f)\geq h_{\bar\mu}(g_1)\)
+holds for every \phantomsection\label{def:fdual}\(f\) by the definition of pressure.
+As \(b\) was arbitrary,
+\[
+ h_{\bar\mu}(g_1)=
+ \inf_{f\in C(X,\mathbb R)}
+ \{\mathcal P(f)-\bar\mu(f)\}.
+\]
+The pressure is Lipschitz with constant one in the
+uniform norm. Smooth approximation therefore leaves
+the infimum unchanged. Taking this infimum in
+\eqref{eq:dualbound} proves \eqref{eq:main}.
+The sharpness assertion follows from
+Example~\ref{ex:full} below.
+\end{proof}
+
+\begin{remark}
+The order of limits is essential. The semiclassical
+limit is taken for each fixed \(l<1\). Only the
+resulting scalar inequality is passed to \(l=1\).
+The proof uses no endpoint Egorov estimate at symbol
+exponent \(1/2\).
+\end{remark}
+
+\section{Examples and projection ranks}\label{sec:examples}
+
+\begin{example}[The full window]\label{ex:full}
+Fix \(C>0\) and take
+\(\rho_\lambda=\Pi_\lambda/\dim V_\lambda\).
+This state is stationary, so
+\(\bar\rho_\lambda=\rho_\lambda\).
+
+The set of periodic unit covectors has zero Liouville
+measure. Indeed the closed geodesics on a compact
+hyperbolic surface form a countable collection of
+periodic orbits. The narrow-window Weyl law
+\cite[Section 2a, (4)]{AR} (following Duistermaat and
+Guillemin~\cite{DG}) gives
+\[
+ \dim V_\lambda\sim
+ \frac{C\operatorname{Area}(M)}{\pi}\lambda.
+\]
+To see the normalization, the squared semiclassical
+frequencies range from \((1-C\hbar)^2\) to
+\((1+C\hbar)^2\), an interval of width \(4C\hbar\).
+Equivalently, for any small positive parameter \phantomsection\label{def:eps}\(\epsilon>0\),
+one can squeeze this interval between
+intervals about \(1\) of radii
+\((2C-\epsilon)\hbar\) and
+\((2C+\epsilon)\hbar\), and pass to the limit
+\(\epsilon\downarrow0\).
+
+Hence
+\[
+ \frac{S(\rho_\lambda)}H
+ =\frac{\log\dim V_\lambda}H\longrightarrow1 .
+\]
+Positive quantization and the fixed energy
+localization give subsequential compactness of the
+semiclassical distributions. Indeed the positive
+functionals are uniformly bounded in the uniform
+norm, and a compact energy cutoff recovers mass one.
+For any subsequential limit the entropy bound already
+proved and \eqref{eq:pressurezero} give
+\(h_{\bar\mu}(g_1)=1\). The equality characterization
+in \cite[Section 3b]{AR} gives \(\bar\mu=L\).
+Thus all accumulation measures agree and the
+coefficient one is attained.
+\end{example}
+
+\begin{corollary}\label{cor:rank}
+\phantomsection\label{def:projection-rank}Let \(E_\lambda\) be an orthogonal projection with
+range contained in \(V_\lambda\), of positive rank
+\(r_\lambda\). Suppose the averages of
+\(E_\lambda/r_\lambda\) have limit \(\bar\mu\).
+Then
+\[
+ \limsup_{\lambda\to\infty}
+ \frac{\log r_\lambda}{\log\lambda}
+ \leq h_{\bar\mu}(g_1).
+\]
+In particular, if \(\bar\mu\) is supported on a
+periodic orbit, then \(r_\lambda=\lambda^{o(1)}\).
+\end{corollary}
+
+\begin{proof}
+The nonzero eigenvalues of the initial state
+\(\rho_\lambda=E_\lambda/r_\lambda\) are
+\(1/r_\lambda\), with multiplicity \(r_\lambda\), so
+\(S(\rho_\lambda)=\log r_\lambda\). Applying
+Theorem~\ref{thm:main} yields the stated upper bound on
+\(\limsup_{\lambda\to\infty}(\log r_\lambda)/\log\lambda\).
+A flow-invariant
+probability on a periodic orbit is normalized arclength
+in the time parameter, and its time-one map is a circle
+rotation of entropy zero.
+\end{proof}
+
+\begin{example}[A prescribed mixture]\label{ex:mixture}
+\phantomsection\label{def:periodic-orbit}Let \(\gamma\) be a periodic orbit and let
+\(\delta_\gamma\) be its normalized orbit measure.
+\phantomsection\label{def:mixture-weight}If a sequence in Corollary~\ref{cor:rank} has limit
+\[
+ \bar\mu=\theta L+(1-\theta)\delta_\gamma,
+ \qquad 0\leq\theta\leq1,
+\]
+then affinity of entropy gives
+\(h_{\bar\mu}(g_1)=\theta\). Consequently for every
+\(\epsilon>0\),
+\[
+ r_\lambda\leq\lambda^{\theta+\epsilon}
+\]
+for all sufficiently large members of the sequence.
+This is a conditional restriction on the ranks.
+It does not assert the existence of projections with
+the prescribed limit.
+\end{example}
+
+\begin{example}[Entropy gained by averaging]\label{ex:gain}
+\phantomsection\label{def:finite-example}On \(\mathbb C^m\), with \(m\geq2\), let
+\[
+ B=\operatorname{diag}(0,2\pi,\ldots,2\pi(m-1)),
+ \qquad v=m^{-1/2}(1,\ldots,1).
+\]
+For \(R=1\), integrating the exponentials of the
+frequency differences gives
+\[
+ \mathcal A_1^B(|v\rangle\langle v|)=I/m.
+\]
+The entropy increases from zero to \(\log m\).
+Equivalently one can replace \(B\) by \(B/m\) and
+take \(R=m\), keeping the generator norm bounded by
+\(2\pi\). Thus the logarithmic dependence on the
+averaging length in Proposition~\ref{prop:gain} has
+the correct order for bounded finite-dimensional
+generators.
+\end{example}
+
+\section{Numerical verification and illustrations}\label{sec:numerics}
+
+To validate the finite-dimensional inequalities and
+thermodynamic duality mechanisms entering the proof, the
+standalone deterministic script
+\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}
+runs five assertion-checked test suites (writing all summary
+metrics to \texttt{data/\allowbreak verification\_\allowbreak summary.json}
+and generating Figures~\ref{fig:dephasing} and~\ref{fig:duality}):
+\begin{enumerate}[nosep]
+\item \emph{Exact channel representation and quadrature.}
+For generic Hermitian generators \(B\) and mixed states \(\rho\)
+(\(m\in\{5,8,12\}\), \(R\in\{1.3,3.7,7.5\}\)), direct
+\(64\)-point Gauss--Legendre quadrature of \(\mathcal A_R^B(\rho)\)
+agrees with the exact eigenbasis Schur-multiplier representation
+of Section~\ref{sec:gain}
+to maximum Frobenius error \(9.70\times10^{-16}\).
+\item \emph{Sharp logarithmic scaling in Example~\ref{ex:gain}.}
+Across powers of two \(m=2,4,\ldots,256\) with generator \(B/m\)
+(\(\|B/m\|<2\pi\)) and averaging length \(R=m\), the averaged state
+satisfies
+\[
+ \bigl|S\bigl(\mathcal A_m^{B/m}(|v\rangle\langle v|)\bigr)-\log m\bigr|
+ \le 2.66\times 10^{-15},
+\]
+confirming the sharp logarithmic order of Proposition~\ref{prop:gain}
+(Figure~\ref{fig:dephasing}(a)).
+\item \emph{Universal dephasing bound and Fourier tails.}
+Evaluating the explicit proof constant
+\(K_0=\log 5+e^{-1}+4\sum_{k=2}^\infty k^{-2}\log k\approx 5.727510\)
+across \(120\) structured and random-matrix instances (uniform,
+Gaussian orthogonal ensemble, and Poisson-spaced spectra with
+\(m\in\{4,8,16,32,64\}\), \(R\in\{0.5,2,10,50\}\), and pure or
+mixed initial states) yields zero violations of Lemma~\ref{lem:ensemble},
+\eqref{eq:fourier}, or Proposition~\ref{prop:gain}
+(minimum entropy gain \(0.0192\), maximum ratio of gain to upper bound
+\(0.2838\), and \(\max(S(\mathcal A_R^B(|v\rangle\langle v|))-\mathsf H(q))=-0.0088\);
+Figure~\ref{fig:dephasing}(a)--(b)).
+\item \emph{Positive unital Gibbs inequality.}
+Across \(96\) test instances (\(24\) pairs of noncommuting positive
+operator-valued measure maps \(Q\) and density matrices \(\rho\), each
+evaluated at four values of \(T\), including rank-deficient states with
+zero eigenvalues, \(m\in\{3,6,12,24\}\), \(T\in\{0.25,1,3,6\}\)),
+every test satisfies Lemma~\ref{lem:gibbs} with nonnegative gap
+(minimum gap \(0.2954\)), while projective Gibbs states saturate
+the inequality to error \(4.44\times 10^{-16}\).
+\item \emph{Thermodynamic pressure duality for prescribed mixtures.}
+To illustrate \eqref{eq:dualbound} and Example~\ref{ex:mixture} in an
+explicitly computable hyperbolic symbolic model normalized to
+topological entropy one, \phantomsection\label{def:cylpot}let \(a_k\) denote the indicator of a
+length-\(k\) cylinder neighborhood of a fixed periodic orbit \(\gamma\)
+in the full two-shift, and \phantomsection\label{def:tilt}let \(s\in\mathbb R\) be the exponential
+tilt parameter in \(\mathcal P(sa_k)-\bar\mu_\theta(sa_k)\).
+At \(k=20\), computing \(\mathcal P(sa_k)\) from the exact
+\(20\times 20\) Perron--Frobenius transfer matrix for
+\(\theta\in\{0,0.25,0.5,0.75,1\}\) recovers the exact metric entropy
+ceiling \(h_{\bar\mu_\theta}=\theta\) to within \(9.9\times 10^{-4}\)
+(Figure~\ref{fig:duality}(a)--(b)).
+\end{enumerate}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_dephasing_entropy_gain.pdf}
+\caption{\textbf{Time-averaging entropy gain and Fourier-tail decay (Proposition~\ref{prop:gain} and Example~\ref{ex:gain}).} (a)~Entropy gain \(S(\mathcal A_R^B(\rho))-S(\rho)\) versus averaging length \(R\) (\(\|B\|\le 2\pi\)) for the sharp Example~\ref{ex:gain} family (\(S=\log m\)), a GOE pure state, and a GOE mixed state (\(m=128\)), compared with the Fourier-ensemble entropy \(\mathsf H(q)\) and the Proposition~\ref{prop:gain} bound \(\log(1+R\|B\|)+K_0\). (b)~Exact Fourier weights \(q_k=\|v_k\|^2\) at \(R=3\), \(\|B\|=2\pi\), verifying the tail bounds \(q_k\le 4/(2\pi k-R\|B\|)^2\le k^{-2}\) for \(k>K=\lceil 1+R\|B\|\rceil=20\).}
+\label{fig:dephasing}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_pressure_duality_rank.pdf}
+\caption{\textbf{Thermodynamic duality and admissible spectral-mixture exponents (Theorem~\ref{thm:main}, Corollary~\ref{cor:rank}, and Example~\ref{ex:mixture}).} (a)~Dual pressure curves \(s\mapsto \mathcal P(sa_k)-\bar\mu_\theta(sa_k)\) in the normalized two-shift orbit test (\(k=20\)), whose infima recover \(h_{\bar\mu_\theta}=\theta\) across \(\theta\in\{0,0.25,0.5,0.75,1\}\). (b)~Admissible region for \(\limsup S(\rho_\lambda)/\log\lambda\) and \(\limsup (\log r_\lambda)/\log\lambda\) versus Liouville weight \(\theta\), showing the sharp ceiling \(\theta\), attainment at \((1,1)\) by Example~\ref{ex:full}, the sub-polynomial rank floor at \(\theta=0\), and the vanishing finite-\(\lambda\) averaging shift \(\log(1+H)/H\).}
+\label{fig:duality}
+\end{figure}
+
+\section*{Data and Code Availability}
+{\sloppy
+Reference verification logs (\texttt{data/\allowbreak verified\_\allowbreak refs\_\allowbreak full.json} and \texttt{data/\allowbreak verified\_\allowbreak extra\_\allowbreak dois.json}), the standalone deterministic verification and figure-generation script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are available at the public companion repository \url{https://github.com/yspennstate/entropy-of-spectral-mixtures-hyperbolic-surfaces}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}.
+\par}
+
+\section*{Acknowledgments}
+{\sloppy
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+\par}
+
+\clearpage
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Declaration of Competing Interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{\large Declaration of generative AI use}
+{\sloppy
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+OpenAI Codex agents (OpenAI, Codex CLI, \mbox{\texttt{gpt-6.3-astra}}, \mbox{December~2026}) reconstructed the proofs of Theorem~\ref{thm:main}, Proposition~\ref{prop:gain}, and supporting lemmas, performed an independent non-author proof audit, and drafted the initial manuscript. A Gemini agent (Google, Antigravity, \mbox{\texttt{gemini-4-neon-xhigh}}, \mbox{December~2026}) independently checked the proofs against the published article of Anantharaman and Rivi\`ere, verified all external bibliographic records and priority searches via live Crossref, OpenAlex, and arXiv queries, wrote and executed the standalone deterministic script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}) producing Figures~\ref{fig:dephasing} and~\ref{fig:duality}, and prepared the revised LaTeX manuscript and linked notation table. A separate Claude agent (Anthropic, \mbox{\texttt{claude-sonnet-5-5}}, \mbox{December~2026}) performed a non-author hand check of Sections~\ref{sec:gain}, \ref{sec:proof}, and~\ref{sec:examples} and suggested two clarifying clauses in Lemma~\ref{lem:gibbs} and Corollary~\ref{cor:rank}. A second independent Claude agent (Anthropic, \mbox{\texttt{claude-sonnet-5-6}}, \mbox{December~2026}) audited the proofs, external citations, numerical verification script, and symbol table, identifying additional secondary-symbol entries and a wording clarification in Section~\ref{sec:numerics}. No interactive theorem prover was used, and no person checked the proofs line by line. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+\par}
+
+\clearpage
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{A08}
+N.~Anantharaman,
+\emph{Entropy and the localization of eigenfunctions},
+Annals of Mathematics (2) \textbf{168} (2008), no.~2, 435--475.
+\url{https://doi.org/10.4007/annals.2008.168.435}
+
+\bibitem{A}
+N.~Anantharaman,
+\emph{Spectral deviations for the damped wave equation},
+Geometric and Functional Analysis \textbf{20} (2010), no.~3, 593--626 (arXiv:0904.1736).
+\url{https://doi.org/10.1007/s00039-010-0071-x}
+
+\bibitem{AN}
+N.~Anantharaman and S.~Nonnenmacher,
+\emph{Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold},
+Annales de l'Institut Fourier (Grenoble) \textbf{57} (2007), no.~7, 2465--2523.
+\url{https://doi.org/10.5802/aif.2340}
+
+\bibitem{AR}
+N.~Anantharaman and G.~Rivi\`ere,
+\emph{Dispersion and controllability for the Schr\"odinger equation on negatively curved manifolds},
+Analysis \& PDE \textbf{5} (2012), no.~2, 313--338.
+\url{https://doi.org/10.2140/apde.2012.5.313}
+
+\bibitem{B15}
+S.~Brooks,
+\emph{Logarithmic-scale quasimodes that do not equidistribute},
+International Mathematics Research Notices (2015).
+\url{https://doi.org/10.1093/imrn/rnv050}
+
+\bibitem{CdV}
+Y.~Colin~de~Verdi\`ere,
+\emph{Ergodicit\'e et fonctions propres du Laplacien},
+Communications in Mathematical Physics \textbf{102} (1985), no.~3, 497--502.
+\url{https://doi.org/10.1007/BF01209296}
+
+\bibitem{DG}
+J.~J.~Duistermaat and V.~W.~Guillemin,
+\emph{The spectrum of positive elliptic operators and periodic bicharacteristics},
+Inventiones Mathematicae \textbf{29} (1975), no.~1, 39--79.
+\url{https://doi.org/10.1007/BF01405172}
+
+\bibitem{DJ}
+S.~Dyatlov and L.~Jin,
+\emph{Semiclassical measures on hyperbolic surfaces have full support},
+Acta Mathematica \textbf{220} (2018), no.~2, 297--339.
+\url{https://doi.org/10.4310/ACTA.2018.v220.n2.a3}
+
+\bibitem{E}
+S.~Eswarathasan,
+\emph{Entropy of logarithmic modes},
+Communications in Mathematical Physics \textbf{406} (2025), no.~12, paper no.~294 (arXiv:2102.13528).
+\url{https://doi.org/10.1007/s00220-025-05467-3}
+
+\bibitem{EN}
+S.~Eswarathasan and S.~Nonnenmacher,
+\emph{Strong scarring of logarithmic quasimodes},
+Annales de l'Institut Fourier (Grenoble) \textbf{67} (2017), no.~6, 2307--2347.
+\url{https://doi.org/10.5802/aif.3137}
+
+\bibitem{GS}
+K.~Gelfert and B.~Schapira,
+\emph{Pressures for geodesic flows of rank one manifolds},
+Nonlinearity \textbf{27} (2014), no.~7, 1575--1594 (arXiv:1310.4088).
+\url{https://doi.org/10.1088/0951-7715/27/7/1575}
+
+\bibitem{K92}
+Y.~Kifer,
+\emph{Averaging in dynamical systems and large deviations},
+Inventiones Mathematicae \textbf{110} (1992), no.~1, 337--370.
+\url{https://doi.org/10.1007/BF01231336}
+
+\bibitem{LY85}
+F.~Ledrappier and L.-S.~Young,
+\emph{The metric entropy of diffeomorphisms: Part I: Characterization of measures satisfying Pesin's entropy formula},
+Annals of Mathematics (2) \textbf{122} (1985), no.~3, 509--539.
+\url{https://doi.org/10.2307/1971328}
+
+\bibitem{Pe77}
+Ya.~B.~Pesin,
+\emph{Characteristic Lyapunov exponents and smooth ergodic theory},
+Russian Mathematical Surveys \textbf{32} (1977), no.~4, 55--114.
+\url{https://doi.org/10.1070/RM1977v032n04ABEH001639}
+
+\bibitem{R10}
+G.~Rivi\`ere,
+\emph{Entropy of semiclassical measures in dimension 2},
+Duke Mathematical Journal \textbf{155} (2010), no.~2, 271--335.
+\url{https://doi.org/10.1215/00127094-2010-056}
+
+\bibitem{Ru78}
+D.~Ruelle,
+\emph{An inequality for the entropy of differentiable maps},
+Boletim da Sociedade Brasileira de Matem\'atica \textbf{9} (1978), no.~1, 83--87.
+\url{https://doi.org/10.1007/BF02584795}
+
+\bibitem{W82}
+P.~Walters,
+\emph{An Introduction to Ergodic Theory},
+Graduate Texts in Mathematics, vol.~79, Springer, New York, 1982.
+\url{https://doi.org/10.1007/978-1-4612-5775-2}
+
+\bibitem{Z87}
+S.~Zelditch,
+\emph{Uniform distribution of eigenfunctions on compact hyperbolic surfaces},
+Duke Mathematical Journal \textbf{55} (1987), no.~4, 919--941.
+\url{https://doi.org/10.1215/S0012-7094-87-05546-3}
+
+\bibitem{Z}
+M.~Zworski,
+\emph{Semiclassical Analysis},
+Graduate Studies in Mathematics, vol.~138,
+American Mathematical Society, Providence, RI, 2012.
+\url{https://doi.org/10.1090/gsm/138}
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework: description of the method}, 2026.
+\mbox{\url{https://github.com/yspennstate/brain-framework-public}}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain: description of the method}, 2026.
+\mbox{\url{https://github.com/yspennstate/math-brain-public}}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+Zenodo, November 2026.
+\mbox{\url{https://doi.org/10.5281/zenodo.24156239}}
+
+\end{thebibliography}
+}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}p{.22\linewidth}>{\raggedright\arraybackslash}p{.50\linewidth}cc@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\(M\) & Closed connected hyperbolic surface & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:surface]{p.~\pageref*{def:surface}}}\\
+\(\Delta_M,p\) & Nonnegative Laplacian and its square root & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:laplacian]{p.~\pageref*{def:laplacian}}}\\
+\(X,g_s\) & Unit cotangent bundle and unit-speed geodesic flow & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:shell]{p.~\pageref*{def:shell}}}\\
+\(s\) & Geodesic flow and evolution time parameter & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:flowtime]{p.~\pageref*{def:flowtime}}}\\
+\(L\) & Normalized Liouville measure & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:liouville]{p.~\pageref*{def:liouville}}}\\
+\(C,\lambda\) & Window radius and central frequency & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:window]{p.~\pageref*{def:window}}}\\
+\(\hbar,H\) & Inverse frequency and logarithmic time scale & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:scales]{p.~\pageref*{def:scales}}}\\
+\(\Pi_\lambda\) & Spectral projection onto the frequency window & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:scales]{p.~\pageref*{def:scales}}}\\
+\(V_\lambda\) & Range of the spectral projection & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:range]{p.~\pageref*{def:range}}}\\
+\(\rho_\lambda\) & Initial density matrix in the window & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:state]{p.~\pageref*{def:state}}}\\
+\(S,\operatorname{Tr}\) & Von Neumann entropy and operator trace & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:von-neumann]{p.~\pageref*{def:von-neumann}}}\\
+\(B_\lambda,U_\lambda(s)\) & Generator and unitary evolution at time \(s\) & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:average]{p.~\pageref*{def:average}}}\\
+\(\bar\rho_\lambda\) & State averaged over the full time interval & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:averaged-state]{p.~\pageref*{def:averaged-state}}}\\
+\(W_\lambda(t)\) & Unitary evolution in rescaled time \(t\) & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:rescaled]{p.~\pageref*{def:rescaled}}}\\
+\(Q_\hbar\) & Positive quantization & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:limit]{p.~\pageref*{def:limit}}}\\
+\(\bar\mu\) & Semiclassical limit of the averaged states & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:limiting-measure]{p.~\pageref*{def:limiting-measure}}}\\
+\(b\) & Smooth compactly supported test symbol on \(T^*M\) & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:test-symbol]{p.~\pageref*{def:test-symbol}}}\\
+\(\nu,h_\nu(g_1)\) & Invariant probability and metric entropy of the time-one map & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:metric-entropy]{p.~\pageref*{def:metric-entropy}}}\\
+\(q,q_j,\mathsf H(q)\) & Probability vector, its entries, and its Shannon entropy & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:shannon]{p.~\pageref*{def:shannon}}}\\
+\(\lvert u\rangle\langle u\rvert\) & Outer product of a vector with itself & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:outer-product]{p.~\pageref*{def:outer-product}}}\\
+\(\sigma,u_j\) & Ensemble density matrix and its defining vectors & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:ensemble]{p.~\pageref*{def:ensemble}}}\\
+\(A,e_j\) & Ensemble map and standard basis vectors of \(\ell^2\) & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:ensemble-map]{p.~\pageref*{def:ensemble-map}}}\\
+\(s_i,w_i\) & Nonzero eigenvalues and corresponding eigenvectors of \(A^*A\) & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:ensemble-spectrum]{p.~\pageref*{def:ensemble-spectrum}}}\\
+\(f\) & Scalar entropy function on the unit interval & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:entropy-function]{p.~\pageref*{def:entropy-function}}}\\
+\(B,R,\mathcal A_R^B\) & Self-adjoint generator, averaging length, and averaging map & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:channel]{p.~\pageref*{def:channel}}}\\
+\(K_0\) & Explicit absolute constant in the entropy-gain bound & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:absolute]{p.~\pageref*{def:absolute}}}\\
+\(v,v_k,q_k\) & Unit vector, Fourier coefficients, and their squared norms & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:fourier-data]{p.~\pageref*{def:fourier-data}}}\\
+\(K\) & Integer cutoff for Fourier indices & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:fourier-cutoff]{p.~\pageref*{def:fourier-cutoff}}}\\
+\(b\) & Partial Fourier probability mass \(\sum_{|k|\le K}q_k\) & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:bfourier]{p.~\pageref*{def:bfourier}}}\\
+\(\rho,r_j,v_j\) & Density matrix, eigenvalues, and orthonormal eigenvectors & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:state-spectrum]{p.~\pageref*{def:state-spectrum}}}\\
+\(v_{j,k},q_{j,k}\) & Fourier coefficients and probabilities associated with \(v_j\) & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:ensembles]{p.~\pageref*{def:ensembles}}}\\
+\(\mu_a\) & Eigenvalues of the finite-dimensional generator \(B\) & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:beig]{p.~\pageref*{def:beig}}}\\
+\(\operatorname{sinc}\) & Cardinal sine function \((\sin u)/u\) with \(\operatorname{sinc}(0)=1\) & \mbox{\hyperref[sec:gain]{\ref*{sec:gain}}} & \mbox{\hyperref[def:sinc]{p.~\pageref*{def:sinc}}}\\
+\(P_\hbar,p_0\) & Semiclassical operator and classical Hamiltonian & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:flow]{p.~\pageref*{def:flow}}}\\
+\(\Phi_s\) & Hamiltonian flow of \(p_0\) & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:hamiltonian-flow]{p.~\pageref*{def:hamiltonian-flow}}}\\
+\(f\) & Smooth compactly supported energy cutoff equal to one near \(1\) & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:fcutoff]{p.~\pageref*{def:fcutoff}}}\\
+\(\mathcal M_g\) & Set of flow-invariant probability measures on \(X\) & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:pressure]{p.~\pageref*{def:pressure}}}\\
+\(\mathcal P(a)\) & Pressure per unit time of the function \(a\) & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:pressure-functional]{p.~\pageref*{def:pressure-functional}}}\\
+\(l,T\) & Fraction and length of the central time interval & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:time]{p.~\pageref*{def:time}}}\\
+\(a,\tilde a\) & Observable on \(X\) and its smooth extension & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:extension]{p.~\pageref*{def:extension}}}\\
+\(a_T,F_T\) & Classical time average and its exponential weight & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:classical-average]{p.~\pageref*{def:classical-average}}}\\
+\(\nu\) & Derivative-growth exponent in Lemma~\ref*{lem:trace} & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:nuexp]{p.~\pageref*{def:nuexp}}}\\
+\(\alpha\) & Width parameter in the trace bound & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:alpha]{p.~\pageref*{def:alpha}}}\\
+\(\chi\) & Nonnegative Schwartz cutoff function & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:schwartz-cutoff]{p.~\pageref*{def:schwartz-cutoff}}}\\
+\(D_\hbar\) & Spectral majorant of the projection & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:dominating]{p.~\pageref*{def:dominating}}}\\
+\(D_{2j}\) & Differential operators in the trace expansion & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:operators]{p.~\pageref*{def:operators}}}\\
+\(\beta,k_0\) & Fixed constants in the remainder estimate & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:exponents]{p.~\pageref*{def:exponents}}}\\
+\(K_1\) & Constant in the shell trace bound & \mbox{\hyperref[sec:trace]{\ref*{sec:trace}}} & \mbox{\hyperref[def:traceconstant]{p.~\pageref*{def:traceconstant}}}\\
+\(V,Q\) & Finite-dimensional Hilbert space and positive unital linear map & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:positive-map]{p.~\pageref*{def:positive-map}}}\\
+\(v_j,r_j\) & Orthonormal eigenvectors and eigenvalues of \(\rho\) in Lemma~\ref*{lem:gibbs} & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:gibbs-spectrum]{p.~\pageref*{def:gibbs-spectrum}}}\\
+\(b,b_j\) & Real continuous function and expectations \(\langle v_j,Q(b)v_j\rangle\) in Lemma~\ref*{lem:gibbs} & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:bgibbs]{p.~\pageref*{def:bgibbs}}}\\
+\(Z\) & Partition function \(\sum_j e^{Tb_j}\) in Lemma~\ref*{lem:gibbs} & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:Zpart]{p.~\pageref*{def:Zpart}}}\\
+\(q_j\) & Gibbs probability weights \(e^{Tb_j}/Z\) in Lemma~\ref*{lem:gibbs} & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:qjgibbs]{p.~\pageref*{def:qjgibbs}}}\\
+\(m_\lambda(s)\) & Time-dependent trace of the observable & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:centraltrace]{p.~\pageref*{def:centraltrace}}}\\
+\(\mathcal D\) & Hypograph of the entropy on invariant measures & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:hypograph]{p.~\pageref*{def:hypograph}}}\\
+\(b\) & Real separation level above \(h_{\bar\mu}(g_1)\) in the duality proof & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:bsep]{p.~\pageref*{def:bsep}}}\\
+\(d\) & Real separation multiplier in the duality proof & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:dsep]{p.~\pageref*{def:dsep}}}\\
+\(f\) & Continuous real test function in Lemma~\ref*{lem:gibbs} and the dual infimum & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:fdual]{p.~\pageref*{def:fdual}}}\\
+\(E_\lambda,r_\lambda\) & Orthogonal projection and its positive rank & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:projection-rank]{p.~\pageref*{def:projection-rank}}}\\
+\(\epsilon\) & Small positive tolerance parameter & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:eps]{p.~\pageref*{def:eps}}}\\
+\(\gamma,\delta_\gamma\) & Periodic orbit and its normalized orbit measure & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:periodic-orbit]{p.~\pageref*{def:periodic-orbit}}}\\
+\(\theta\) & Weight of Liouville measure in the prescribed mixture & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:mixture-weight]{p.~\pageref*{def:mixture-weight}}}\\
+\(m,B,v\) & Dimension, diagonal generator, and unit vector in Example~\ref*{ex:gain} & \mbox{\hyperref[sec:examples]{\ref*{sec:examples}}} & \mbox{\hyperref[def:finite-example]{p.~\pageref*{def:finite-example}}}\\
+\(a_k\) & Cylinder indicator of a length-\(k\) orbit neighborhood in the symbolic test & \mbox{\hyperref[sec:numerics]{\ref*{sec:numerics}}} & \mbox{\hyperref[def:cylpot]{p.~\pageref*{def:cylpot}}}\\
+\(s\) & Exponential tilt parameter in the symbolic dual pressure test & \mbox{\hyperref[sec:numerics]{\ref*{sec:numerics}}} & \mbox{\hyperref[def:tilt]{p.~\pageref*{def:tilt}}}\\
+\end{longtable}
+\endgroup
+\end{document}

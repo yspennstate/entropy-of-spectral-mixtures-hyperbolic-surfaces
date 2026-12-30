@@ -1,9 +1,11 @@
 # Entropy of Spectral Mixtures on Hyperbolic Surfaces
 
-Companion verification code, reference metadata, and vector figures for the paper:
+The paper, with its verification code, reference metadata and vector figures:
 
 **Entropy of spectral mixtures on hyperbolic surfaces**  
 Yitzchak Shmalo (December 2026)
+
+[Paper (PDF)](entropy-of-spectral-mixtures-hyperbolic-surfaces.pdf), [LaTeX source](entropy-of-spectral-mixtures-hyperbolic-surfaces.tex)
 
 ## Main Result
 
