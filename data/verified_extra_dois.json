@@ -1,0 +1,135 @@
+{
+  "Brooks2015": {
+    "doi": "10.1007/s00023-015-0403-3",
+    "authors": [
+      "Shimon Brooks"
+    ],
+    "year": 2016,
+    "title": "Eisenstein Quasimodes and QUE",
+    "journal": "Annales Henri Poincar\u00e9",
+    "volume": "17",
+    "issue": "3",
+    "page": "615-643",
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  "DG1975": {
+    "doi": "10.1007/978-3-662-03030-1_5",
+    "authors": [
+      "J. J. Duistermaat",
+      "V. W. Guillemin"
+    ],
+    "year": 1994,
+    "title": "The Spectrum of Positive Elliptic Operators and Periodic Bicharacteristics",
+    "journal": "Mathematics Past and Present Fourier Integral Operators",
+    "volume": "",
+    "issue": "",
+    "page": "243-283",
+    "publisher": "Springer Berlin Heidelberg"
+  },
+  "Zelditch1987": {
+    "doi": "10.1215/s0012-7094-87-05546-3",
+    "authors": [
+      "Steven Zelditch"
+    ],
+    "year": 1987,
+    "title": "Uniform distribution of eigenfunctions on compact hyperbolic surfaces",
+    "journal": "Duke Mathematical Journal",
+    "volume": "55",
+    "issue": "4",
+    "page": "919-941",
+    "publisher": "Duke University Press"
+  },
+  "Kifer1992": {
+    "doi": "10.1007/bf01231336",
+    "authors": [
+      "Yuri Kifer"
+    ],
+    "year": 1992,
+    "title": "Averaging in dynamical systems and large deviations",
+    "journal": "Inventiones Mathematicae",
+    "volume": "110",
+    "issue": "1",
+    "page": "337-370",
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  "Ruelle1978": {
+    "doi": "10.1007/bf02584795",
+    "authors": [
+      "David Ruelle"
+    ],
+    "year": 1978,
+    "title": "An inequality for the entropy of differentiable maps",
+    "journal": "Boletim da Sociedade Brasileira de Matem\u00e1tica",
+    "volume": "9",
+    "issue": "1",
+    "page": "83-87",
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  "Walters1982": {
+    "doi": "10.1007/978-1-4612-5775-2",
+    "authors": [
+      "Peter Walters"
+    ],
+    "year": 1982,
+    "title": "An Introduction to Ergodic Theory",
+    "journal": "Graduate Texts in Mathematics",
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "publisher": "Springer New York"
+  },
+  "BowenRuelle1975": {
+    "doi": "10.1007/978-0-387-21830-4_5",
+    "authors": [
+      "Rufus Bowen",
+      "David Ruelle"
+    ],
+    "year": 1975,
+    "title": "The Ergodic Theory of Axiom A Flows",
+    "journal": "The Theory of Chaotic Attractors",
+    "volume": "",
+    "issue": "",
+    "page": "55-76",
+    "publisher": "Springer New York"
+  },
+  "Pesin1977": {
+    "doi": "10.1070/rm1977v032n04abeh001639",
+    "authors": [
+      "Ya B Pesin"
+    ],
+    "year": 1977,
+    "title": "CHARACTERISTIC LYAPUNOV EXPONENTS AND SMOOTH ERGODIC THEORY",
+    "journal": "Russian Mathematical Surveys",
+    "volume": "32",
+    "issue": "4",
+    "page": "55-114",
+    "publisher": "Steklov Mathematical Institute"
+  },
+  "LY1985": {
+    "doi": "10.2307/1971329",
+    "authors": [
+      "F. Ledrappier",
+      "L.-S. Young"
+    ],
+    "year": 1985,
+    "title": "The Metric Entropy of Diffeomorphisms: Part II: Relations between Entropy, Exponents and Dimension",
+    "journal": "The Annals of Mathematics",
+    "volume": "122",
+    "issue": "3",
+    "page": "540",
+    "publisher": "JSTOR"
+  },
+  "Zelditch1994": {
+    "doi": "10.1007/bf02099790",
+    "authors": [
+      "Steven Zelditch"
+    ],
+    "year": 1994,
+    "title": "On the rate of quantum ergodicity I: Upper bounds",
+    "journal": "Communications in Mathematical Physics",
+    "volume": "160",
+    "issue": "1",
+    "page": "81-92",
+    "publisher": "Springer Science and Business Media LLC"
+  }
+}
